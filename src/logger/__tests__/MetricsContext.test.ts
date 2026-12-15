@@ -313,8 +313,11 @@ test('setDimensions checks all the dimension sets have less than 30 dimensions',
 test.each([
   [{ '🚀': faker.random.word() }],
   [{ d1: 'مارك' }],
-  [{ ['a'.repeat(251)]: faker.random.word() }],
-  [{ d1: 'a'.repeat(1025) }],
+  [{ ['a'.repeat(256)]: faker.random.word() }],
+  [{ ['a\x00b']: 'value' }],
+  [{ ['a\x1fb']: 'value' }],
+  [{ d1: 'a\tb' }],
+  [{ d1: 'a\x7fb' }],
   [{ d1: 'a'.repeat(1025) }],
   [{ ['']: faker.random.word() }],
   [{ d1: '' }],
@@ -337,6 +340,7 @@ test.each([
   [{ d: faker.random.word() }],
   [{ [faker.random.word()]: 'a' }],
   [{ ['dimension:1']: 'a'.repeat(1024) }],
+  [{ ['a'.repeat(255)]: 'a ~' }],
 ])('putDimensions/setDimensions with valid dimension %s does not throw error', (dimensionSet) => {
   // arrange
   const context = MetricsContext.empty();

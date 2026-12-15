@@ -162,8 +162,9 @@ If the cardinality of a particular value is expected to be high, you should cons
 using `setProperty` instead.
 
 Requirements:
-- Length 1-255 characters
-- ASCII characters only
+- Names must be 1–255 characters long and cannot start with a colon.
+- Values must be 1–1024 characters long.
+- Names and values must contain only printable ASCII characters and at least one non-space character.
 - Dimensions must meet CloudWatch Dimensions requirements, otherwise a `InvalidDimensionError` or `DimensionSetExceededError` will be thrown. See [Dimensions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_Dimension.html) for valid values.
 
 Examples:
@@ -181,8 +182,9 @@ If the cardinality of a particular value is expected to be high, you should cons
 using `setProperty` instead.
 
 Requirements:
-- Length 1-255 characters
-- ASCII characters only
+- Names must be 1–255 characters long and cannot start with a colon.
+- Values must be 1–1024 characters long.
+- Names and values must contain only printable ASCII characters and at least one non-space character.
 - Dimensions must meet CloudWatch Dimensions requirements, otherwise a `InvalidDimensionError` or `DimensionSetExceededError` will be thrown. See [Dimensions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_Dimension.html) for valid values.
 
 Examples:
