@@ -422,6 +422,20 @@ describe('successful', () => {
     expect(sink.events[1].meta.Timestamp).toEqual(timestamp.getTime());
   });
 
+  test('flush() preserves the timestamp even if the caller reuses the Date', async () => {
+    const timestamp = new Date();
+    const originalTime = timestamp.getTime();
+    logger.setTimestamp(timestamp);
+    timestamp.setTime(originalTime + 60000);
+
+    logger.putMetric('Count', 1);
+    await logger.flush();
+    logger.putMetric('Count', 2);
+    await logger.flush();
+
+    expect(sink.events.map((event) => event.meta.Timestamp)).toEqual([originalTime, originalTime]);
+  });
+
   test('flush() resets timestamp to now if not set explicitly', async () => {
     // arrange
     const before = new Date();
