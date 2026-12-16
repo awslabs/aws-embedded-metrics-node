@@ -41,7 +41,7 @@ export class MetricsContext {
   private dimensions: Array<Record<string, string>>;
   private defaultDimensions: Record<string, string>;
   private shouldUseDefaultDimensions = true;
-  private timestamp: Date | number | undefined;
+  private timestamp: number | undefined;
   private metricNameAndResolutionMap: Map<string, StorageResolution> = new Map<string, StorageResolution>();
 
   /**
@@ -61,26 +61,16 @@ export class MetricsContext {
     dimensions?: Array<Record<string, string>>,
     defaultDimensions?: Record<string, string>,
     shouldUseDefaultDimensions?: boolean,
-    timestamp?: Date | number,
+    timestamp?: number,
   ) {
     this.namespace = namespace || Configuration.namespace;
     this.properties = properties || {};
     this.dimensions = dimensions || [];
     this.timestamp = timestamp;
-    this.meta.Timestamp = MetricsContext.resolveMetaTimestamp(timestamp);
+    this.meta.Timestamp = timestamp ?? Date.now();
     this.defaultDimensions = defaultDimensions || {};
     if (shouldUseDefaultDimensions != undefined) {
       this.shouldUseDefaultDimensions = shouldUseDefaultDimensions;
-    }
-  }
-
-  private static resolveMetaTimestamp(timestamp?: Date | number): number {
-    if (timestamp instanceof Date) {
-      return timestamp.getTime();
-    } else if (timestamp) {
-      return timestamp;
-    } else {
-      return Date.now();
     }
   }
 
@@ -95,8 +85,8 @@ export class MetricsContext {
 
   public setTimestamp(timestamp: Date | number): void {
     validateTimestamp(timestamp);
-    this.timestamp = timestamp;
-    this.meta.Timestamp = MetricsContext.resolveMetaTimestamp(timestamp);
+    this.timestamp = timestamp instanceof Date ? timestamp.getTime() : timestamp;
+    this.meta.Timestamp = this.timestamp;
   }
 
   /**
